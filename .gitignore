@@ -1,0 +1,6 @@
+# This repository admits reviewed showcase files individually.
+*
+!/.gitignore
+!/README.md
+!/COPYRIGHT.md
+!/ACKNOWLEDGEMENTS.md
