@@ -1,27 +1,53 @@
 # RouteWise
 
-RouteWise is a multimodal journey planner for India. It helps travelers compare door-to-door trips, understand the evidence behind each leg, and recover when a connection, pickup, or charging stop falls through.
+**Multimodal journey planning for India, with the evidence behind every leg.**
 
-## The problem
+![Web — Next.js](https://img.shields.io/badge/Web-Next.js-172554?style=flat-square&logo=nextdotjs&logoColor=white)
+![Mobile — Flutter](https://img.shields.io/badge/Mobile-Flutter-075985?style=flat-square&logo=flutter&logoColor=white)
+![API — NestJS](https://img.shields.io/badge/API-NestJS-9F1239?style=flat-square&logo=nestjs&logoColor=white)
+![Language — TypeScript](https://img.shields.io/badge/Language-TypeScript-1D4ED8?style=flat-square&logo=typescript&logoColor=white)
 
-A trip can depend on several independent decisions. A train connection needs enough time to reach the next platform. A group budget depends on the fare for every hired ride. An EV trip needs enough energy to reach a compatible charger and finish with a reserve. Timetables, estimates and missing information often appear side by side, making it hard to tell whether the complete trip is feasible.
+[Capabilities](#capabilities) · [Modes and coverage](#modes-and-coverage) · [Data integrations](#data-integrations) · [Architecture](#architecture) · [Application walkthroughs](#application-walkthroughs) · [Engineering evidence](#engineering-evidence) · [Development status](#development-status)
 
-RouteWise brings these decisions into a single itinerary. It shows the constraints that matter, identifies information that still needs confirmation, and lets the traveler compare changes before applying them.
+## The problem and the approach
 
-## What travelers can do
+A station may be nearby on a map, yet difficult to reach before boarding. An apparently affordable trip can have an unknown fare. A fast driving route can leave too little charge for the next stop. These problems only become visible when the legs are considered together.
 
-| Capability | Traveler workflow |
+RouteWise builds a door-to-door itinerary around the traveler’s constraints, then shows which options meet them and which details still require confirmation. It brings route comparison, scheduled connections, EV and parking planning, and saved-journey recovery into the same web and Flutter experience.
+
+## Capabilities
+
+| Capability | What the traveler can do |
 | --- | --- |
-| Multimodal planning | Combine supported walking, cycling and road legs with available transit data, hired rides and traveler-reported railway, flight, Metro or ferry commitments. |
-| Route comparison | Compare complete options by arrival time, walking, transfers and group cost. Review unknown fares, source dates and accessibility evidence. |
-| Connection Guardian | Review transfer time and boarding cutoffs when the relevant stop, pathway and schedule evidence is available. |
-| Reachability Explorer | Look for destinations such as railway stations, hospitals, parking and chargers within a routed travel-time or cost limit. |
-| EV and Park and Continue | Plan charging, parking and onward travel with a traveler-confirmed battery reserve and charger requirements. |
-| What-if and Journey Rescue | Compare a changed deadline, budget or mode. Review recovery options after a missed connection, delayed pickup or charging disruption. |
-| Saved trips and navigation | Reopen an itinerary, review instructions and confirm progress through its stages. |
-| Multilingual authoring | Prepare supported English, Tamil and Telugu requests for review, including mixed-mode trips and selected follow-up changes. |
+| Door-to-door and intercity planning | Plan first- and last-mile access, connect dated departures, add intermediate visits with time windows, and compare return options. |
+| Journey comparison | Compare arrival time, transfers, walking and group cost. Review modeled estimates, missing charges and accessibility evidence before choosing. |
+| Connection Guardian | Check time between services against boarding cutoffs, transfer buffers and directed paths where source evidence supports them. |
+| Smart Reachability Explorer | Find destinations by routed travel limits, such as a railway station within 20 minutes or parking within a group budget. |
+| EV and Park and Continue | Check modeled battery reserve at required stops, review compatible charging evidence, and plan parking, onward travel and vehicle retrieval. |
+| What-if and Journey Rescue | Compare a different deadline, budget or travel mode. Review a proposed replacement after a disruption while keeping applicable tickets and required visits. |
+| Saved journeys and navigation | Save and reopen trips, review offline guidance where supported, and confirm progress through each stage. Optional sharing can be revoked. |
+| Multilingual travel assistant | Turn supported English, Tamil and Telugu requests into a journey draft. Confirm exact places, service details and missing constraints before planning. |
 
-Coverage depends on the region and the evidence available for each mode. Hired-ride fares and service commitments can be traveler-reported. Planning screens distinguish those details from provider schedules and mapped infrastructure.
+## Modes and coverage
+
+| Mode | Available evidence and planning scope |
+| --- | --- |
+| Walking, cycling, private car and motor scooter | Routed on configured regional road networks. Local routing checks have run in Hyderabad and Coimbatore. |
+| City bus | Published timetable planning in the supported Hyderabad pilot. Timetables and live vehicle observations are shown as distinct evidence when available. |
+| Taxi, auto-rickshaw and bike taxi | Ground stages with traveler-entered pickup waits and fares, including connections to scheduled services. |
+| Railway, flight, Metro, intercity bus, ferry and Water Metro | Terminal discovery and dated traveler-reported commitments where supported. The planner checks ground access, onward travel and boarding constraints. |
+| EV, parking and onward public transport | Modeled battery and charging constraints, mapped parking evidence, and onward legs where suitable routes or schedules are available. |
+
+Coverage varies by region, mode and source date. A mapped terminal establishes its location. Scheduled departures, platform access, live fares, availability and bookings each require their own evidence.
+
+## Data integrations
+
+| Data | Application use |
+| --- | --- |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Regional road graphs and mapped facilities, including terminal, parking, fuel and charging leads. Mapped records carry their own source limits. |
+| [TGSRTC](https://www.tgsrtc.telangana.gov.in/open-data) | Dated bus timetable and stop evidence for the Hyderabad pilot. Published times are presented as schedules. |
+| OurAirports and GeoNames | Airport discovery and railway aliases in a geographic directory. |
+| [NOAA Global Forecast System](https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast) | Opt-in forecast context for covered locations and times, including temperature, wind and precipitation where present. Forecasts are labeled as modeled guidance. |
 
 ## Architecture
 
@@ -29,26 +55,45 @@ Coverage depends on the region and the evidence available for each mode. Hired-r
 flowchart LR
     Web["Web planner"] --> API["Journey API"]
     Mobile["Flutter app"] --> API
-    API --> Options["Journey planning and comparison"]
-    API --> Saved["Saved trips, navigation and recovery"]
-    Data["Routing, transport and local data"] --> Options
-    Data --> Evidence["Source and freshness evidence"]
-    Evidence --> API
+    API --> Plan["Plan and compare journeys"]
+    API --> Trips["Saved trips, navigation and recovery"]
+    Sources["Road networks, timetables and local data"] --> Plan
+    Plan --> Evidence["Route, cost and source evidence"]
 ```
 
-The web client uses **Next.js, React, TypeScript and MapLibre GL JS**. The mobile client uses **Flutter and Dart**. The API uses **NestJS and TypeScript**, with shared schemas and SQLite-backed lifecycle tests. OpenStreetMap-derived regional road routing uses **Valhalla**. **OpenTripPlanner** is used in a separate transit verification lane.
+| Layer | Technology |
+| --- | --- |
+| Web | Next.js, React, TypeScript and MapLibre GL JS |
+| Mobile | Flutter and Dart |
+| Services | NestJS, TypeScript, shared schemas and SQLite-backed lifecycle verification |
+| Routing | Valhalla for regional road routing and OpenTripPlanner in a separate transit verification lane |
+| Verification | Playwright browser fixtures, Flutter host tests, and compiled API and disposable HTTP tests |
+
+## Application walkthroughs
+
+These workflows were exercised in automated application or service fixtures using controlled schedules, fares or route responses.
+
+1. **Plan, then recover.** Save a dated transit trip, report a missed departure, and review a replacement before confirming it. Applicable protected ticket commitments stay visible during the review.
+2. **Check EV range across stops.** Add a required visit and a traveler-reported charging stop. Review modeled energy, charging time and the remaining reserve. Review charger access and compatibility before relying on the stop.
+3. **Find a reachable destination.** Check railway stations under a travel-time and group-budget limit, then send a matching result into the planner.
 
 ## Engineering evidence
 
 | Verification | Recorded result | Scope |
 | --- | --- | --- |
-| Production web | **30 of 30** browser fixtures passed on a prior production build | Automated desktop and mobile viewport fixtures |
-| Flutter | **123 of 123** host tests passed and analysis reported zero findings on the same validation checkpoint | Host tests and static analysis |
-| Road routing | **10 of 10** calls succeeded across two configured regional graphs | Local Valhalla probes for walking, cycling, car and motor scooter |
-| Routing response time | **5.3–53.0 ms** across those ten calls | Local engine request and response parsing |
+| Production web | **30 of 30** browser fixtures passed | Earlier production build, desktop and mobile viewports |
+| Flutter | **123 of 123** host tests passed, with zero analysis findings | Earlier validated checkpoint |
+| Backend | **57 of 57** regression commands passed | Later local run of compiled suites and disposable HTTP checks, including ownership and share revocation |
+| Regional road routing | **10 of 10** local route queries passed | Hyderabad and Coimbatore probes spanning walking, cycling, car and motor scooter |
+| Local routing response time | **5.3–53.0 ms** across those ten queries | Static road-engine requests, including response parsing |
+| Constrained EV planning | **0 → 1** feasible plans, with **two** stage requests in each run | Controlled Multi-stop scenario with a required visit and battery reserve |
 
-The figures above describe specific, previously verified checkpoints. The latency range comes from ten static-engine calls and is neither a full journey-planning benchmark nor a measure of real travel times. Later changes have focused test evidence and await consolidated acceptance. Independent real-world validation, manual accessibility testing, physical-device acceptance and some regional and commercial integrations are pending.
+These results apply to the recorded runs. The latency sample measures local road-engine responses. Full trip-planning latency, real travel times and production service availability require separate measurement.
+
+## Development status
+
+The web, API and Flutter workflows are implemented to varying levels of verification. Newer changes have local backend and fixture evidence. Consolidated web and mobile acceptance, manual accessibility checks, physical-device verification and independent transport observations remain open. Expansion to more regions depends on current operator data and reuse rights.
 
 ## Rights and acknowledgements
 
-Copyright © 2026 Kevin Kattakayam. All rights reserved in original RouteWise materials. See [the copyright notice](COPYRIGHT.md) and [third-party acknowledgements](ACKNOWLEDGEMENTS.md).
+Copyright © 2026 Kevin Kattakayam. All rights reserved in original RouteWise materials. Third-party information and software retain their respective terms. [Copyright notice](COPYRIGHT.md) · [Third-party acknowledgements](ACKNOWLEDGEMENTS.md)
