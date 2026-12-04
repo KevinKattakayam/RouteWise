@@ -20,8 +20,11 @@ RouteWise builds a door-to-door itinerary around the traveler’s constraints, t
 | Capability | What the traveler can do |
 | --- | --- |
 | Door-to-door and intercity planning | Plan first- and last-mile access, connect dated departures, add intermediate visits with time windows, and compare return options. |
-| Journey comparison | Compare arrival time, transfers, walking and group cost. Review modeled estimates, missing charges and accessibility evidence before choosing. |
-| Connection Guardian | Check time between services against boarding cutoffs, transfer buffers and directed paths where source evidence supports them. |
+| Journey comparison | Compare duration, transfers, walking, group cost and outdoor conditions. Review modeled estimates, missing charges and accessibility evidence before choosing. |
+| Transport discovery and ticket handoffs | Find relevant regional operators and reviewed boarding and alighting points. Where supported, open an official ticketing channel or compare traveler-entered hired-ride quotes. |
+| Smart Departure and outdoor comfort | Compare departure windows and eligible alternatives using modeled temperature, humidity, shaded heat index, rain and wind. Suitable routed cycling and two-wheeler stages can show headwind, tailwind and crosswind. |
+| Journey Guardian | Review boarding cutoffs, transfer buffers and applicable on-demand warnings for remaining stages. |
+| Multi-stop | Compare feasible journeys with timed required visits, including whole-journey budget and modeled EV reserve checks. |
 | Smart Reachability Explorer | Find destinations by routed travel limits, such as a railway station within 20 minutes or parking within a group budget. |
 | EV and Park and Continue | Check modeled battery reserve at required stops, review compatible charging evidence, and plan parking, onward travel and vehicle retrieval. |
 | What-if and Journey Rescue | Compare a different deadline, budget or travel mode. Review a proposed replacement after a disruption while keeping applicable tickets and required visits. |
@@ -30,11 +33,13 @@ RouteWise builds a door-to-door itinerary around the traveler’s constraints, t
 
 ## Modes and coverage
 
+A 38-mode transport taxonomy gives the planner a consistent way to describe transport options. Reviewed operator guidance spans Hyderabad, Coimbatore and Kochi. Each region has its own routing, service and booking coverage.
+
 | Mode | Available evidence and planning scope |
 | --- | --- |
 | Walking, cycling, private car and motor scooter | Routed on configured regional road networks. Local routing checks have run in Hyderabad and Coimbatore. |
-| City bus | Published timetable planning in the supported Hyderabad pilot. Timetables and live vehicle observations are shown as distinct evidence when available. |
-| Taxi, auto-rickshaw and bike taxi | Ground stages with traveler-entered pickup waits and fares, including connections to scheduled services. |
+| City bus | Bounded Hyderabad planning where an eligible timetable and exact stops have passed the applicable checks. |
+| Taxi, auto-rickshaw and bike taxi | Supported ground stages with traveler-entered pickup waits and group quotes, including connections to eligible scheduled services. |
 | Railway, flight, Metro, intercity bus, ferry and Water Metro | Terminal discovery and dated traveler-reported commitments where supported. The planner checks ground access, onward travel and boarding constraints. |
 | EV, parking and onward public transport | Modeled battery and charging constraints, mapped parking evidence, and onward legs where suitable routes or schedules are available. |
 
@@ -47,7 +52,8 @@ Coverage varies by region, mode and source date. A mapped terminal establishes i
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Regional road graphs and mapped facilities, including terminal, parking, fuel and charging leads. Mapped records carry their own source limits. |
 | [TGSRTC](https://www.tgsrtc.telangana.gov.in/open-data) | Dated bus timetable and stop evidence for the Hyderabad pilot. Published times are presented as schedules. |
 | OurAirports and GeoNames | Airport discovery and railway aliases in a geographic directory. |
-| [NOAA Global Forecast System](https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast) | Opt-in forecast context for covered locations and times, including temperature, wind and precipitation where present. Forecasts are labeled as modeled guidance. |
+| [Hyderabad Metro](https://hmrl.co.in/) | 3,192 reviewed directed fare pairs for eligible exact endpoints. Operating schedules have separate admission requirements. |
+| [NOAA Global Forecast System](https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast) | Opt-in modeled forecasts for covered journey stages and departure times. Covered workflows include Multi-stop, Park and Continue, What-if and reported intercity journeys. |
 
 ## Architecture
 
@@ -92,7 +98,9 @@ These results apply to the recorded runs. The latency sample measures local road
 
 ## Development status
 
-The web, API and Flutter workflows are implemented to varying levels of verification. Newer changes have local backend and fixture evidence. Consolidated web and mobile acceptance, manual accessibility checks, physical-device verification and independent transport observations remain open. Expansion to more regions depends on current operator data and reuse rights.
+The latest environmental comparisons have local service and fixture evidence. Historical application runs above describe earlier checkpoints. Current browser, device and production acceptance remain open. Boarding locations, schedules and fares depend on source coverage, validity and exact station matching.
+
+Official handoffs open a provider channel. Quotes, vehicle or seat availability, purchases and reservations are confirmed by the provider. Guardian provides on-demand reassessment. Air-quality records remain under source review.
 
 ## Rights and acknowledgements
 
