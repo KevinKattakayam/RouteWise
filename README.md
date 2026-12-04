@@ -28,7 +28,7 @@ RouteWise builds a door-to-door itinerary around the traveler’s constraints, t
 | Smart Reachability Explorer | Find destinations by routed travel limits, such as a railway station within 20 minutes or parking within a group budget. |
 | EV and Park and Continue | Check modeled battery reserve at required stops, review compatible charging evidence, and plan parking, onward travel and vehicle retrieval. |
 | What-if and Journey Rescue | Compare a different deadline, budget or travel mode. Review a proposed replacement after a disruption while keeping applicable tickets and required visits. |
-| Saved journeys and navigation | Save and reopen trips, review offline guidance where supported, and confirm progress through each stage. Optional sharing can be revoked. |
+| Saved journeys and navigation | Reopen trips, confirm departure and arrival, check upcoming boarding readiness, and review offline copies. An optional one-time device location check shows straight-line proximity to a saved boarding point or stage endpoint. |
 | Multilingual travel assistant | Turn supported English, Tamil and Telugu requests into a journey draft. Confirm exact places, service details and missing constraints before planning. |
 
 ## Modes and coverage
@@ -98,7 +98,7 @@ These results apply to the recorded runs. The latency sample measures local road
 
 ## Development status
 
-The latest environmental comparisons have local service and fixture evidence. Historical application runs above describe earlier checkpoints. Current browser, device and production acceptance remain open. Boarding locations, schedules and fares depend on source coverage, validity and exact station matching.
+The current development build includes traveler-confirmed timing, modeled remaining-journey estimates from saved routes, and local-only progress in offline copies. These execution changes have local contract and fixture evidence. Historical application runs above describe earlier checkpoints. Current browser, device and production acceptance remain open. Boarding locations, schedules and fares depend on source coverage, validity and exact station matching.
 
 Official handoffs open a provider channel. Quotes, vehicle or seat availability, purchases and reservations are confirmed by the provider. Guardian provides on-demand reassessment. Air-quality records remain under source review.
 
