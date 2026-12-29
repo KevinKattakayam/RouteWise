@@ -66,10 +66,16 @@ Coverage varies by region, mode and source date. A mapped terminal establishes i
 | Data | Application use |
 | --- | --- |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Regional road graphs and mapped facilities, including terminal, parking, fuel and charging leads. Mapped records carry their own source limits. |
-| [TGSRTC](https://www.tgsrtc.telangana.gov.in/open-data) | Dated bus timetable and stop evidence for the Hyderabad pilot. Published times are presented as schedules. |
-| OurAirports and GeoNames | Airport discovery and railway aliases in a geographic directory. |
+| [TGSRTC](https://www.tgsrtc.telangana.gov.in/open-data) | Reviewed stop and timetable references for the Hyderabad pilot. Scheduled journey search requires an admitted timetable, current service evidence and exact stops. |
+| OurAirports, DataMeet and GeoNames | Geographic references for airport, railway and postal discovery. |
 | [Hyderabad Metro](https://hmrl.co.in/) | 3,192 reviewed directed fare pairs for eligible exact endpoints. Operating schedules have separate admission requirements. |
-| [NOAA Global Forecast System](https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast) | Opt-in modeled forecasts for covered journey stages and departure times. Covered workflows include Multi-stop, Park and Continue, What-if and reported intercity journeys. |
+| [NOAA Global Forecast System via NOMADS](https://nomads.ncep.noaa.gov/) | Opt-in modeled forecasts for covered journey stages and departure times. A December 29, 2026 development run validated four forecast times and sampled Hyderabad, Coimbatore and Kochi. The local consumer withheld results outside the grid and at expiry. |
+| [Tamil Nadu Official Gazette](https://stationeryprinting.tn.gov.in/extraordinary/2026/466_Ex_II_2_2026.pdf) | Development-branch web and Flutter planners show attributed Coimbatore auto-rickshaw fare guidance for reviewed endpoints and dates. Trip quotes and strict budget checks use separate fare evidence. |
+| [Open Charge Map](https://openchargemap.org/) | Development-branch charger discovery and direct lookup recheck equipment expiry on every request, including on a warm index. Charger availability and pricing require separate evidence. |
+
+The development inventory records **39 dataset releases** and **six additional catalog bindings** to reviewed sources or providers. **Nine restored artifacts** passed integrity checks, covering an ordered Hyderabad Metro reference, fallback elevation grids and reviewed Coimbatore charger equipment. The Metro reference identifies ordered station patterns. Current departures, directed transfers and accessibility require separate evidence.
+
+The provider inventory covers **11 external providers and 22 capabilities**. Its evidence categories are **15 controlled, 3 historical, 2 reference-only and 2 unverified**. The NOAA refresh separately demonstrated live source intake and local consumption in development.
 
 ## Architecture
 
@@ -111,12 +117,21 @@ These workflows were exercised in automated application or service fixtures usin
 | Regional road routing | **10 of 10** local route queries passed | Hyderabad and Coimbatore probes spanning walking, cycling, car and motor scooter |
 | Local routing response time | **5.3–53.0 ms** across those ten queries | Static road-engine requests, including response parsing |
 | Constrained EV planning | **0 → 1** feasible plans, with **two** stage requests in each run | Controlled Multi-stop scenario with a required visit and battery reserve |
+| Development API regressions | **50 passed, 1 skipped** | Focused source-loaded suite covering Coimbatore guidance, charger freshness and provider gates. The optional Metro station index was unavailable. |
+| Development data and admission checks | **30 tests passed** | Five NOAA policy tests and 25 GTFS checks in one run. |
+| Development Dart contract | **3 controlled HTTP requests passed** | Coimbatore fare attribution and rejection of wrong-source and cross-region notices |
+| Development dark theme | **9.44:1 focus contrast** against the input surface | Static check of the dark planner focus outline. Comparison also verified 801 original light-theme color declarations. |
+| Development security scan | **No credential leaks found** | Redacted Gitleaks scans of the staged changes and full development PR diff |
 
 These results apply to the recorded runs. The earlier latency sample measures local road-engine responses. The December browser run verified search and route results while the basemap was unavailable. During cold-start checks, Hyderabad’s first search returned no route, then succeeded after the provider-health cache expired. These checks do not establish real travel times or production service availability.
 
 ## Development status
 
-The current development build includes traveler-confirmed timing, modeled remaining-journey estimates from saved routes, and local-only progress in offline copies. These execution changes have local contract and fixture evidence. The December verification covers connected web road planning and native regional road routing. Scheduled multimodal and mobile-device acceptance are still open. This public repository contains the standalone portfolio demo and project documentation. Boarding locations, schedules and fares depend on source coverage, validity and exact station matching.
+The merged implementation milestone includes traveler-confirmed timing, modeled remaining-journey estimates from saved routes, and local-only progress in offline copies. The earlier matched build verified connected web road planning and native routing in three regions.
+
+The separate development branch adds the Coimbatore fare guidance, charger freshness checks, refreshed NOAA intake and a system-aware web dark theme. The planner’s endpoint inputs have a dark keyboard focus outline. The latest evidence covers focused regressions, controlled contracts, static theme checks and local data consumers.
+
+The updated branch still needs a matched production build, connected browser verification, authorized scheduled multimodal acceptance and mobile-device acceptance. This public repository contains the standalone portfolio demo and project documentation.
 
 Official handoffs open a provider channel. Quotes, vehicle or seat availability, purchases and reservations are confirmed by the provider. Guardian provides on-demand reassessment. Air-quality records remain under source review.
 
