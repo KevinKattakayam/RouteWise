@@ -53,7 +53,7 @@ A 38-mode transport taxonomy gives the planner a consistent way to describe tran
 
 | Mode | Available evidence and planning scope |
 | --- | --- |
-| Walking, cycling, private car and motor scooter | Routed on configured regional road networks. Local routing checks have run in Hyderabad and Coimbatore. |
+| Walking, cycling, private car and motor scooter | Routed on configured regional road networks. Native car routing returned geometry in Hyderabad, Coimbatore and Kochi in the December 29, 2026 verification. |
 | City bus | Bounded Hyderabad planning where an eligible timetable and exact stops have passed the applicable checks. |
 | Taxi, auto-rickshaw and bike taxi | Supported ground stages with traveler-entered pickup waits and group quotes, including connections to eligible scheduled services. |
 | Railway, flight, Metro, intercity bus, ferry and Water Metro | Terminal discovery and dated traveler-reported commitments where supported. The planner checks ground access, onward travel and boarding constraints. |
@@ -103,18 +103,20 @@ These workflows were exercised in automated application or service fixtures usin
 
 | Verification | Recorded result | Scope |
 | --- | --- | --- |
-| Production web | **30 of 30** browser fixtures passed | Earlier production build, desktop and mobile viewports |
+| Connected web road planning | **2 of 2** Chromium journeys passed | December 29, 2026 matched build, desktop and 390 px mobile, Charminar to Secunderabad Junction |
+| Native regional road routing | **3 regions** returned graph-identified car routes with geometry | December 29, 2026 matched build, Hyderabad, Coimbatore and Kochi |
+| Earlier production web | **30 of 30** browser fixtures passed | Earlier production build, desktop and mobile viewports |
 | Flutter | **123 of 123** host tests passed, with zero analysis findings | Earlier validated checkpoint |
 | Backend | **57 of 57** regression commands passed | Later local run of compiled suites and disposable HTTP checks, including ownership and share revocation |
 | Regional road routing | **10 of 10** local route queries passed | Hyderabad and Coimbatore probes spanning walking, cycling, car and motor scooter |
 | Local routing response time | **5.3–53.0 ms** across those ten queries | Static road-engine requests, including response parsing |
 | Constrained EV planning | **0 → 1** feasible plans, with **two** stage requests in each run | Controlled Multi-stop scenario with a required visit and battery reserve |
 
-These results apply to the recorded runs. The latency sample measures local road-engine responses. Full trip-planning latency, real travel times and production service availability require separate measurement.
+These results apply to the recorded runs. The earlier latency sample measures local road-engine responses. The December browser run verified search and route results while the basemap was unavailable. During cold-start checks, Hyderabad’s first search returned no route, then succeeded after the provider-health cache expired. These checks do not establish real travel times or production service availability.
 
 ## Development status
 
-The current development build includes traveler-confirmed timing, modeled remaining-journey estimates from saved routes, and local-only progress in offline copies. These execution changes have local contract and fixture evidence. Historical application runs above describe earlier checkpoints. Current browser, device and production acceptance remain open. Boarding locations, schedules and fares depend on source coverage, validity and exact station matching.
+The current development build includes traveler-confirmed timing, modeled remaining-journey estimates from saved routes, and local-only progress in offline copies. These execution changes have local contract and fixture evidence. The December verification covers connected web road planning and native regional road routing. Scheduled multimodal and mobile-device acceptance are still open. This public repository contains the standalone portfolio demo and project documentation. Boarding locations, schedules and fares depend on source coverage, validity and exact station matching.
 
 Official handoffs open a provider channel. Quotes, vehicle or seat availability, purchases and reservations are confirmed by the provider. Guardian provides on-demand reassessment. Air-quality records remain under source review.
 
