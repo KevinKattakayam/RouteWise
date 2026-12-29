@@ -4,3 +4,17 @@
 !/README.md
 !/COPYRIGHT.md
 !/ACKNOWLEDGEMENTS.md
+
+node_modules/
+*.tsbuildinfo
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/demo/
+!/demo/connection.ts
+!/demo/connection.test.mjs
+!/docs/
+!/docs/coimbatore-journey.png
+!/.github/
+!/.github/workflows/
+!/.github/workflows/portfolio-checks.yml

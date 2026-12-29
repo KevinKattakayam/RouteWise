@@ -9,6 +9,22 @@
 
 [Capabilities](#capabilities) · [Modes and coverage](#modes-and-coverage) · [Data integrations](#data-integrations) · [Architecture](#architecture) · [Application walkthroughs](#application-walkthroughs) · [Engineering evidence](#engineering-evidence) · [Development status](#development-status)
 
+![RouteWise planner showing an earlier routed Coimbatore journey](docs/coimbatore-journey.png)
+
+*Historical application capture from the Coimbatore pilot. Valhalla computed the route alternatives on an admitted regional road graph. The basemap is partial and credited to © OpenStreetMap contributors.*
+
+## Run the portfolio demo
+
+The standalone TypeScript example illustrates one passenger constraint: a connection must leave enough time to walk and board, and missing path evidence remains unknown. It uses synthetic minutes and no APIs, application source, credentials or datasets. With Node.js 22.18 or later:
+
+```sh
+npm ci --ignore-scripts
+npm run typecheck
+npm test
+```
+
+The demo covers the exact cutoff, a missed connection, unknown walking time, a departure that already left, and invalid inputs.
+
 ## The problem and the approach
 
 A station may be nearby on a map, yet difficult to reach before boarding. An apparently affordable trip can have an unknown fare. A fast driving route can leave too little charge for the next stop. These problems only become visible when the legs are considered together.
