@@ -5,4 +5,4 @@
 - RouteWise uses [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/), [Next.js](https://nextjs.org/), [React](https://react.dev/), [NestJS](https://nestjs.com/) and [Flutter](https://flutter.dev/).
 - Local forecast context uses [NOAA Global Forecast System](https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast).
 
-The showcase contains project descriptions and acknowledgements. Third-party datasets, maps, dependencies and software are not distributed in this repository.
+The showcase contains project descriptions and acknowledgements. The screenshot contains an attributed rendering of OpenStreetMap data. The repository does not distribute raw datasets, map tile archives, provider credentials or the private application.
